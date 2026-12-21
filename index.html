@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>OpenNDT Lab | Ultrasonic testing exercises</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/lessons.js"></script>
+  <script defer src="src/lab.js"></script>
+  <script defer src="src/plots.js"></script>
+  <script defer src="src/screen.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <rect width="42" height="42" rx="10" fill="#6fe4c6"/>
+        <path d="M5 23H12L16 10L21 32L26 15L29 23H37" stroke="#092434" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span>OpenNDT Lab</span>
+    </div>
+    <div class="utility">
+      <a href="worksheet.html">Instructor worksheet</a>
+      <a href="https://quality-ndt.com/pages/ut-a-scan" target="_blank" rel="noopener noreferrer">QualityNDT <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript to run these simulations offline.</noscript>
+  <div class="navline">
+    <nav id="modes" aria-label="Ultrasonic exercises">
+      <button data-mode="scan" aria-pressed="true">A-scan</button>
+      <button data-mode="pairs" aria-pressed="false">Thickness practice</button>
+      <button data-mode="weld" aria-pressed="false">Weld geometry</button>
+    </nav>
+    <div id="units" class="switch" role="group" aria-label="Length units">
+      <button aria-pressed="true" data-unit="mm">mm</button><button aria-pressed="false" data-unit="in">in</button>
+    </div>
+  </div>
+  <p id="fault" role="alert" hidden>Check the control settings and reset this exercise.</p>
+  <section id="scan">
+    <h1>Read an ultrasonic echo</h1>
+    <p class="lead">Move the probe across a reflector. Find the position where its echo crosses the gold gate.</p>
+    <div class="bench">
+      <div>
+        <div class="scope">
+          <div class="top"><h2>Pulse-echo display</h2><strong id="status" role="status"></strong></div>
+          <div class="chart" id="wave"></div>
+          <div class="values">
+            <div>Reflector time<b id="arrival"></b></div>
+            <div>Backwall time<b id="wall"></b></div>
+            <div>Reflector peak<b id="peak"></b></div>
+          </div>
+        </div>
+        <div class="plate" id="plate"></div>
+        <p class="note">Only the reflector is gated. The initial pulse and backwall echo are timing references. Peak heights are simulated.</p>
+      </div>
+      <aside>
+        <div class="top"><h2>Probe settings</h2><button id="resetScan" class="subtle">Reset</button></div>
+        <div id="scanControls" class="controls"></div>
+        <details><summary>How to read the trace</summary>
+          <p>Round-trip time in microseconds equals twice the reflector depth in millimeters times 1,000 divided by sound speed in meters per second. Center the probe and find the 4 µs echo. Change gain to bring that peak below the threshold.</p>
+        </details>
+      </aside>
+    </div>
+  </section>
+  <section id="pairs" hidden>
+    <h1>Compare two thickness readings</h1>
+    <p class="lead">The first echo at or above 20% inside the gate sets the reading. Move the start time or adjust gain to test your explanation.</p>
+    <div class="row"><div id="pairPicker" class="switch" role="group" aria-label="Thickness case"></div><button id="resetPair" class="subtle">Reset pair</button></div>
+    <div class="duo">
+      <div class="scope">
+        <div class="top"><h2>Trace A</h2><b id="valueA"></b></div>
+        <div class="chart" id="traceA"></div>
+        <p id="detailA"></p>
+      </div>
+      <div class="scope">
+        <div class="top"><h2>Trace B</h2><b id="valueB"></b></div>
+        <div class="chart" id="traceB"></div>
+        <p id="detailB"></p>
+      </div>
+    </div>
+    <div class="bench reverse">
+      <aside><h2>Both traces</h2><div id="pairControls" class="controls"></div></aside>
+      <article>
+        <h2 id="pairTitle"></h2>
+        <fieldset><legend id="prompt"></legend><div id="answers"></div></fieldset>
+        <button class="primary" id="checkPair">Check answer</button>
+        <p class="feedback" id="pairFeedback" role="status" hidden></p>
+      </article>
+    </div>
+  </section>
+  <section id="weld" hidden>
+    <h1>Trace a beam through a weld</h1>
+    <p class="lead">Compare positions A and B on a 12 mm plate. The 60° probe measures shear-wave paths at 3,240 m/s.</p>
+    <div class="row">
+      <div id="weldPicker" class="switch" role="group" aria-label="Weld case">
+        <button data-case="1" aria-pressed="true">Case 1</button>
+        <button data-case="2" aria-pressed="false">Case 2</button>
+        <button data-case="3" aria-pressed="false">Case 3</button>
+      </div>
+      <button class="subtle" id="resetWeld">Reset case</button>
+    </div>
+    <div class="bench">
+      <div>
+        <div class="scope" id="weldScope">
+          <div class="top"><h2>Weld cross-section</h2><b id="leg"></b></div>
+          <div class="diagram" id="joint"></div>
+          <div class="values">
+            <div>One-way path<b id="path"></b></div>
+            <div>Round trip<b id="time"></b></div>
+            <div>Peak<b id="height"></b></div>
+          </div>
+        </div>
+        <div class="position">
+          <div id="weldControls" class="controls"></div>
+          <div class="ab"><button id="posA">Position A</button><button id="posB">Position B</button></div>
+        </div>
+        <p class="note">The dashed line shows the nominal 60° path. The example uses one reflector per case. Real echoes can overlap.</p>
+      </div>
+      <aside>
+        <h2>Explain the echo</h2>
+        <fieldset><legend>What caused this echo?</legend>
+          <label><input type="radio" name="origin" value="root">Weld root</label>
+          <label><input type="radio" name="origin" value="bar">Backing bar corner</label>
+          <label><input type="radio" name="origin" value="flaw">Simulated discontinuity</label>
+        </fieldset>
+        <fieldset><legend>Which observation supports your answer?</legend>
+          <label><input type="radio" name="reason" value="below">The corner lies 3 mm below the plate.</label>
+          <label><input type="radio" name="reason" value="pair">Two different paths reach the same point at mid-depth.</label>
+          <label><input type="radio" name="reason" value="wall">The first backwall contact falls at the root.</label>
+        </fieldset>
+        <button class="primary" id="checkWeld">Check explanation</button>
+        <p class="feedback" id="weldFeedback" role="status" hidden></p>
+        <button class="subtle" id="marked" hidden>View marked echo</button>
+      </aside>
+    </div>
+  </section>
+  <footer>
+    <p><strong>Training only.</strong> These simplified examples cannot determine acceptance, remaining wall thickness or fitness for service.</p>
+    <a href="https://quality-ndt.com/pages/ndt-tools" target="_blank" rel="noopener noreferrer">More free NDT tools <span aria-hidden="true">↗</span></a>
+  </footer>
+</main>
+</body>
+</html>

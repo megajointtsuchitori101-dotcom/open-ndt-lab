@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Reading an echo | OpenNDT Lab worksheet</title>
+  <link rel="stylesheet" href="src/worksheet.css">
+</head>
+<body>
+  <nav><a href="index.html">Return to OpenNDT Lab</a><a href="#answers">Answer key</a></nav>
+  <main>
+    <section>
+      <header>OpenNDT Lab / Student worksheet <span>QualityNDT</span></header>
+      <h1>What did the instrument measure?</h1>
+      <p>Open the lab in millimeters. Record the time and height of the selected echo before you interpret a displayed thickness. This exercise uses simulated signals.</p>
+      <h2>1. A-scan</h2>
+      <p>Reset the probe settings. Find the reflector at 12 mm and the backwall at 30 mm. Move the probe to 20%. Which value changes, arrival time or peak height?</p>
+      <table>
+        <thead><tr><th>Probe position</th><th>Reflector time</th><th>Backwall time</th><th>Gate status</th></tr></thead>
+        <tbody><tr><td>50%</td><td></td><td></td><td></td></tr><tr><td>20%</td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <h2>2. Thickness practice</h2>
+      <p>Reset each pair. Write down both initial readings. Apply the change in the second column, then record the two new readings. What explains the difference?</p>
+      <table>
+        <thead><tr><th>Case</th><th>Change</th><th>Start A / B</th><th>After A / B</th></tr></thead>
+        <tbody><tr><td>Low reading</td><td>Gate start 4.5 µs</td><td></td><td></td></tr>
+          <tr><td>High reading</td><td>Gain 26 dB</td><td></td><td></td></tr>
+          <tr><td>No reading</td><td>Gain 26 dB</td><td></td><td></td></tr></tbody>
+      </table>
+      <p>How could two displays read 33 mm when the simulated plates have different thicknesses?</p>
+      <div class="lines"></div>
+      <h2>3. Weld geometry</h2>
+      <p>Compare A and B in each case. Identify the source using path length and leg number. Describe one piece of evidence that supports your answer.</p>
+      <table>
+        <thead><tr><th>Case</th><th>Paths A / B</th><th>Source</th><th>Evidence</th></tr></thead>
+        <tbody><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <footer>QualityNDT · OpenNDT Lab · CC BY 4.0 · <a href="https://quality-ndt.com/pages/ut-a-scan" target="_blank" rel="noopener noreferrer">quality-ndt.com/pages/ut-a-scan</a></footer>
+    </section>
+    <section id="answers">
+      <header>OpenNDT Lab / Instructor notes <span>QualityNDT</span></header>
+      <h1>Answer key</h1>
+      <h2>1. Position changes height</h2>
+      <p>At 6,000 m/s the wave travels 6 mm per microsecond. The 12 mm reflector gives a 24 mm round trip in 4 µs. The backwall returns at 10 µs. At 50% the reflector reaches 45% of full screen height. At 20% the peak falls below the threshold. Neither arrival time changes in this model.</p>
+      <h2>2. Read the selected peak</h2>
+      <table>
+        <thead><tr><th>Case</th><th>Start A / B</th><th>After A / B</th></tr></thead>
+        <tbody><tr><td>Low</td><td>12 / 12 mm</td><td>15 / 12 mm</td></tr>
+          <tr><td>High</td><td>33 / 33 mm</td><td>33 / 16.5 mm</td></tr>
+          <tr><td>Missing</td><td>Neither</td><td>15 mm / no reading</td></tr></tbody>
+      </table>
+      <p><strong>Low.</strong> Moving the gate past A’s early echo selects the 5 µs return. B uses the wrong velocity for this example plate.</p>
+      <p><strong>High.</strong> A has a 1 µs coating delay. Its returns are 10 µs apart, consistent with 30 mm of metal. B initially selects the second echo. More gain reveals the weaker first return at 5.5 µs.</p>
+      <p><strong>Missing.</strong> Gain brings A’s weak 5 µs return above threshold. B has no return there. An absent reading leaves the thickness unknown.</p>
+      <h2>3. Follow the path</h2>
+      <p><strong>Case 1.</strong> Paths of 12 and 36 mm reach one simulated discontinuity, directly and after a backwall reflection.</p>
+      <p><strong>Case 2.</strong> The first backwall contact falls at the weld root. The path increases from 24 to about 26.64 mm.</p>
+      <p><strong>Case 3.</strong> The 30 mm path at A reaches a backing corner 3 mm below the plate. B gives a weaker return from the same corner.</p>
+      <p>Use these examples for discussion only. Field decisions require the applicable procedure and qualified personnel. Independent Level III review is pending.</p>
+      <footer>QualityNDT · OpenNDT Lab · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></footer>
+    </section>
+  </main>
+</body>
+</html>
